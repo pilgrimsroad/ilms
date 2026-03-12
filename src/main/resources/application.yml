@@ -1,0 +1,104 @@
+# ===================================
+# Spring 기본 설정
+# ===================================
+spring:
+  application:
+    name: ilms
+  
+  # 활성 프로파일 설정 (개발 환경에서만 초기 데이터 로딩)
+  # dev: 초기 데이터 로딩 O, prod: 초기 데이터 로딩 X
+  profiles:
+    active: dev  # dev 또는 prod
+
+  # ===================================
+  # H2 데이터베이스 설정
+  # ===================================
+  datasource:
+    url: jdbc:h2:mem:ilmsdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  # H2 콘솔 설정 (브라우저에서 DB 확인 가능)
+  # 접속: http://localhost:8080/h2-console
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  # ===================================
+  # JPA/Hibernate 설정
+  # ===================================
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop  # 앱 시작 시 테이블 생성, 종료 시 삭제
+    show-sql: true  # SQL 쿼리 콘솔 출력
+    defer-datasource-initialization: false  # CommandLineRunner 사용으로 비활성화
+    properties:
+      hibernate:
+        format_sql: true  # SQL 쿼리 포맷팅
+
+  # SQL 초기화 설정 (CommandLineRunner 사용)
+  sql:
+    init:
+      mode: never  # data.sql 사용 안함
+
+# ===================================
+# 로깅 설정
+# ===================================
+logging:
+  level:
+    root: INFO  # 기본 로그 레벨
+    com.dpjts.ilms: DEBUG  # 우리 패키지는 DEBUG (개발 환경)
+    org.hibernate.SQL: DEBUG  # SQL 로그
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# ===================================
+# 서버 에러 응답 설정
+# ===================================
+server:
+  error:
+    include-message: never  # 에러 메시지 노출 안 함
+    include-binding-errors: never  # 바인딩 에러 노출 안 함
+    include-stacktrace: never  # 스택 트레이스 노출 안 함
+    include-exception: false  # 예외 클래스명 노출 안 함
+
+# ===================================
+# Swagger/OpenAPI 설정
+# ===================================
+springdoc:
+  api-docs:
+    path: /api-docs  # OpenAPI JSON 경로
+  swagger-ui:
+    path: /swagger-ui.html  # Swagger UI 경로
+    tags-sorter: alpha  # 태그 알파벳순 정렬
+    operations-sorter: alpha  # API 알파벳순 정렬
+  default-consumes-media-type: application/json
+  default-produces-media-type: application/json
+
+# ===================================
+# Swagger API 정보 (커스텀 설정)
+# ===================================
+swagger:
+  api:
+    title: ILMS (Integrated Library Management System) RestAPI
+    version: v1.0.0
+    description: ILMS RestAPI의 공식 사용문서 입니다.
+    contact:
+      name: taskforce
+      email: naturesin04@gmail.com
+    # server 설정은 선택사항 - 설정하지 않으면 현재 접속 URL 자동 사용
+    # 여러 환경(개발/운영)을 명시하려면 아래 주석 해제
+    #server:
+    #   url: http://localhost:8080
+    #   description: Local Development Server
+
+# ===================================
+# JWT 설정
+# ===================================
+ilms:
+  jwt:
+    secret: ${ILMS_JWT_SECRET:ilms-local-dev-secret-change-me-32-chars}
+    access-token-validity-ms: 3600000

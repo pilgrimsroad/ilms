@@ -1,0 +1,58 @@
+-- 카테고리 초기 데이터
+INSERT INTO categories (category_code, category_name, category_description, use_yn, reg_dt, reg_ps) VALUES
+('C0001', '문학', '문학 작품 카테고리', 0, CURRENT_TIMESTAMP, 'SYSTEM'),
+('C0002', '경제경영', '경제 및 경영 관련 도서', 0, CURRENT_TIMESTAMP, 'SYSTEM'),
+('C0003', '인문학', '인문학 관련 도서', 0, CURRENT_TIMESTAMP, 'SYSTEM'),
+('C0004', 'IT', 'IT 및 기술 관련 도서', 0, CURRENT_TIMESTAMP, 'SYSTEM'),
+('C0005', '과학', '과학 관련 도서', 0, CURRENT_TIMESTAMP, 'SYSTEM');
+
+-- 도서 초기 데이터 (카테고리 없이)
+INSERT INTO books (book_code, book_title, book_author, book_status, use_yn, book_reg_dt, book_reg_ps) VALUES
+-- 문학
+('B202600001', '너에게 해주지 못한 말들', '권태영', 1, 0, CURRENT_TIMESTAMP, 'SYSTEM'),
+('B202600002', '단순하게 배부르게', '현영서', 1, 0, CURRENT_TIMESTAMP, 'SYSTEM'),
+('B202600003', '게으른 사랑', '권태영', 1, 0, CURRENT_TIMESTAMP, 'SYSTEM'),
+-- 경제경영
+('B202600004', '트랜드 코리아 2322', '권태영', 1, 0, CURRENT_TIMESTAMP, 'SYSTEM'),
+('B202600005', '초격자 투자', '장동혁', 1, 0, CURRENT_TIMESTAMP, 'SYSTEM'),
+('B202600006', '파이어족 강환국의 하면 되지 않는다! 퀀트 투자', '홍길동', 1, 0, CURRENT_TIMESTAMP, 'SYSTEM'),
+-- 인문학
+('B202600007', '진심보다 밥', '이서연', 1, 0, CURRENT_TIMESTAMP, 'SYSTEM'),
+('B202600008', '실패에 대하여 생각하지 마라', '위성원', 1, 0, CURRENT_TIMESTAMP, 'SYSTEM'),
+-- IT
+('B202600009', '실리콘밸리 리더십 쉽다', '지승열', 1, 0, CURRENT_TIMESTAMP, 'SYSTEM'),
+('B202600010', '데이터분석을 위한 A 프로그래밍', '지승열', 1, 0, CURRENT_TIMESTAMP, 'SYSTEM'),
+('B202600011', '인공지능1-12', '장동혁', 1, 0, CURRENT_TIMESTAMP, 'SYSTEM'),
+('B202600012', '-1년차 게임 개발', '위성원', 1, 0, CURRENT_TIMESTAMP, 'SYSTEM'),
+('B202600013', 'Skye가 알려주는 피부 채색의 비결', '권태영', 1, 0, CURRENT_TIMESTAMP, 'SYSTEM'),
+-- 과학
+('B202600014', '자연의 발전', '장지명', 1, 0, CURRENT_TIMESTAMP, 'SYSTEM'),
+('B202600015', '코스모스 필 무렵', '이승열', 1, 0, CURRENT_TIMESTAMP, 'SYSTEM');
+
+-- 도서-카테고리 연결 (book_categories 중간 테이블)
+-- PK: (book_code, category_code) 복합키
+INSERT INTO book_categories (book_code, category_code, reg_dt) VALUES
+-- 문학 도서들
+('B202600001', 'C0001', CURRENT_TIMESTAMP),
+('B202600002', 'C0001', CURRENT_TIMESTAMP),
+('B202600003', 'C0001', CURRENT_TIMESTAMP),
+-- 경제경영 도서들
+('B202600004', 'C0002', CURRENT_TIMESTAMP),
+('B202600005', 'C0002', CURRENT_TIMESTAMP),
+('B202600006', 'C0002', CURRENT_TIMESTAMP),
+-- 인문학 도서들
+('B202600007', 'C0003', CURRENT_TIMESTAMP),
+('B202600008', 'C0003', CURRENT_TIMESTAMP),
+-- IT 도서들
+('B202600009', 'C0004', CURRENT_TIMESTAMP),
+('B202600010', 'C0004', CURRENT_TIMESTAMP),
+('B202600012', 'C0004', CURRENT_TIMESTAMP),
+('B202600013', 'C0004', CURRENT_TIMESTAMP),
+-- 과학 도서들
+('B202600014', 'C0005', CURRENT_TIMESTAMP),
+('B202600015', 'C0005', CURRENT_TIMESTAMP),
+-- 복수 카테고리 예시: 인공지능1-12는 IT, 과학, 인문학 3개 카테고리에 속함
+('B202600011', 'C0003', CURRENT_TIMESTAMP),  -- 인문학
+('B202600011', 'C0004', CURRENT_TIMESTAMP),  -- IT
+('B202600011', 'C0005', CURRENT_TIMESTAMP);  -- 과학
+
