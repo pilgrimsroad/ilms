@@ -1,6 +1,6 @@
-# ILMS (Integrated Library Management System) - 도서관 관리 시스템
+# ILMS (Integrated Library Management System)
 
-Spring Boot 기반의 도서관 관리 시스템 REST API 프로젝트입니다.
+Spring Boot 기반, 도서관 관리 시스템 REST API 프로젝트입니다.
 
 ## 📚 프로젝트 개요
 
